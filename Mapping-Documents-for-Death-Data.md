@@ -26,7 +26,7 @@ The following feature would be needed or useful. If not available, work-around n
 |                     | Address                              | N                  |                                  |
 |                     | birthDate                            | Y                  |                                  |
 |                     | gender                               | Y                  |                                  |
-|                     | deceased[x]                          | N                  | Required if deceased patients are needed. |
+|                     | deceased[x]                          | N         | Required if deceased patients are needed. |
 |                     | name                                 | Y                  | Required                         |
 |                     | identifier                           | Y                  | Recommended                      |
 |                     | argo-race                            | Y                  | Argonaut FHIR extension          |
@@ -41,50 +41,26 @@ The following feature would be needed or useful. If not available, work-around n
 |                     | effectiveDateTime or effectivePeriod | Y                  |                                  |
 |                     | context/Encounter                    | N                  |                                  |
 |                     | code                                 | Y                  | LOINC                            |
-|                     | value[x]                             | Y                  | If required for such as measurement |
+|                     | value[x]                             | Y               | If required for such as measurement |
 | Condition	      |                                      | Y                  | Recommended                      |
 |                     | subject                              | Y                  | Required. patient in DSTU2       |
-
-text/notes	N	
-
-onset	N	
-
-abatement	N	
-
-code	Y	
-| CarePlan            |              | Y	          | Optional    |
-| MedicationStatement |              |                    | Recommended |
-| Practitioner        |              | N                  | Optional    |
-| Procedure           |              | Y                  | Recommended |
-
-
-
-
-
-name	N	
-
-address	N	
-
-telecom	N	
-
-subject	Y	
-
-text	Y	
-
-subject	Y	
-
-code	
-Y
-
-
-
-performedDateTime or performedPeriod	Y	
-
-subject	Y	Required. patient in DSTU2.
-
-medicationCodeableConcept	Y	Required
-
-status	Y	Required, not Required for MedicationRequest
-
-effectiveDateTime or dateAsserted	Y	Required
-
+|                     | text/notes                           | N                  |                                  |	
+|                     | onset                                | N                  |                                  |
+|                     | abatement                            | N                  |                                  |
+|                     | code                                 | Y                  |                                  |
+| Practitioner        |                                      | N                  | Optional                         |
+|                     | name                                 | N                  |                                  |	
+|                     | address                              | N                  |                                  |
+|                     | telecom                              | N                  |                                  |
+| CarePlan            |                                      | Y                  | Optional                         |
+|                     | subject                              | Y                  |                                  |
+|                     | text                                 | Y                  |                                  |
+| Procedure           |                                      | Y                  | Recommended                      |
+|                     | subject                              | Y                  |                                  |
+|                     | code                                 | Y                  |                                  |
+|                     | performedDateTime or performedPeriod | Y                  |                                  |
+| MedicationStatement |                                      | Y                  | Recommended                      |
+|                     | subject                              | Y                  | Required. patient in DSTU2.      |
+|                     | medicationCodeableConcept            | Y                  | Required                         |
+|                     | status                               | Y      | Required, not Required for MedicationRequest |
+|                     | effectiveDateTime or dateAsserted    | Y                  | Required                         |
