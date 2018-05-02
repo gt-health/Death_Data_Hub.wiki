@@ -18,8 +18,7 @@ Red - Will not be provided through the EHR
 | N | A | Address where found dead, unconscious, or in distress | | | | | |
 | Y | A | Time death was pronounced | CauseOfDeath.DatePronouncedDead.value | Patient.disceasedDateTime |dateTime | N | |
 | N | A | Name of place where death was pronounced | CauseOfDeath.DatePronouncedDead.context.Location.name | Observation.context, Encounter.Location, Location.name, Patient | string | | The DatePronouncedDead.context must be an "Encounter" reference, and not an "EpisodeOfCare" reference |
-| N | A | State where death was pronounced | CauseOfDeath.DatePronouncedDead.context.Location.address.state | 
- Observation.context, Encounter.Location, Location.Address, Address.state | string | | The DatePronouncedDead.context must be an "Encounter" reference, and not an "EpisodeOfCare" reference |
+| N | A | State where death was pronounced | CauseOfDeath.DatePronouncedDead.context.Location.address.state | Observation.context, Encounter.Location, Location.Address, Address.state | string | | The DatePronouncedDead.context must be an "Encounter" reference, and not an "EpisodeOfCare" reference |
 | N | A | Disposition of case (accepted or declined) | | | | | | 	 	
 | N | A | Type of examination or case review | | | | | | 
 | Y | A | Top line of cause of death statement | CauseOfDeath.CauseOfDeathCondition.text | Condition.note.text | Narrative/string | Y | When using the profile, text is a Narrative datatype, which contains an xhtml content which contains the human readable text within. |
