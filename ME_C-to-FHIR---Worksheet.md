@@ -18,39 +18,20 @@ Red - Will not be provided through the EHR
 | N | A | Address where found dead, unconscious, or in distress | | | | | |
 | Y | A | Time death was pronounced | CauseOfDeath.DatePronouncedDead.value | Patient.disceasedDateTime |dateTime | N | |
 | N | A | Name of place where death was pronounced | CauseOfDeath.DatePronouncedDead.context.Location.name | Observation.context, Encounter.Location, Location.name, Patient | string | | The DatePronouncedDead.context must be an "Encounter" reference, and not an "EpisodeOfCare" reference |
-| N | A	State where death was pronounced | CauseOfDeath.DatePronouncedDead.context.Location.address.state | 
+| N | A | State where death was pronounced | CauseOfDeath.DatePronouncedDead.context.Location.address.state | 
  Observation.context, Encounter.Location, Location.Address, Address.state | string | | The DatePronouncedDead.context must be an "Encounter" reference, and not an "EpisodeOfCare" reference |
-
-
-N	A	Disposition of case (accepted or declined)	 	 	
-
- 
-N	A	Type of examination or case review	 	 	
-
- 
-Y	A	Top line of cause of death statement	CauseOfDeath.CauseOfDeathCondition.text	Condition.note.text	Narrative/string	Y	
- When using the profile, text is a Narrative datatype, which contains an xhtml content which contains the human readable text within.
-Y	A	Second line of cause of death statement	CauseOfDeath.ContributingCauseOfDeathCondition.text	Condition.note.text	Narrative/string	Y	
- When using the profile, text is a Narrative datatype, which contains an xhtml content which contains the human readable text within.
-Y	A	Third line of cause of death statement	CauseOfDeath.ContributingCauseOfDeathCondition.text	Condition.note.text	Narrative/string	Y	
- When using the profile, text is a Narrative datatype, which contains an xhtml content which contains the human readable text within.
-Y	A	Fourth line of cause of death statement	CauseOfDeath.ContributingCauseOfDeathCondition.text	Condition.note.text	Narrative/string	Y	
- When using the profile, text is a Narrative datatype, which contains an xhtml content which contains the human readable text within.
-N	A	Manner of death	CauseOfDeath.MannerOfDeath.code	 Observation.code	CodeableConcept	N	
-
-A	Certified explanation of how injury occurred	CauseOfDeath.CauseOfDeathCondition	 	
-
- 
-
-A	Certified type of place where injury occurred	CauseOfDeath.DeathFromTransportInjury, CauseOfDeath.DeathFromWorkInjury	 	
-
- 
-
-A	Certified street address of injury	 CauseOfDeath.InjuryLocation.line	 Address.line	string	N	 
-
-A	Certified city of injury	 CauseOfDeath.InjuryLocation.city	 Address.city	string	N	 
-
-A	Certified state of injury	 CauseOfDeath.InjuryLocation.state	 Address.state	string	N	 
+| N | A | Disposition of case (accepted or declined) | | | | | | 	 	
+| N | A | Type of examination or case review | | | | | | 
+| Y | A | Top line of cause of death statement | CauseOfDeath.CauseOfDeathCondition.text | Condition.note.text | Narrative/string | Y | When using the profile, text is a Narrative datatype, which contains an xhtml content which contains the human readable text within. |
+| Y | A | Second line of cause of death statement | CauseOfDeath.ContributingCauseOfDeathCondition.text | Condition.note.text | Narrative/string | Y | When using the profile, text is a Narrative datatype, which contains an xhtml content which contains the human readable text within. |
+| Y | A | Third line of cause of death statement | CauseOfDeath.ContributingCauseOfDeathCondition.text | Condition.note.text	 | Narrative/string | Y | When using the profile, text is a Narrative datatype, which contains an xhtml content which contains the human readable text within. |
+| Y | A | Fourth line of cause of death statement | CauseOfDeath.ContributingCauseOfDeathCondition.text | Condition.note.text | Narrative/string | Y | When using the profile, text is a Narrative datatype, which contains an xhtml content which contains the human readable text within. |
+| N | A | Manner of death | CauseOfDeath.MannerOfDeath.code | Observation.code | CodeableConcept | N | |
+|   | A | Certified explanation of how injury occurred | CauseOfDeath.CauseOfDeathCondition | | | | |
+|   | A | Certified type of place where injury occurred | CauseOfDeath.DeathFromTransportInjury, CauseOfDeath.DeathFromWorkInjury | | | | |
+|   | A | Certified street address of injury | CauseOfDeath.InjuryLocation.line | Address.line | string | N | | 
+|   | A | Certified city of injury | CauseOfDeath.InjuryLocation.city | Address.city | string | N | |
+|   | A | Certified state of injury | CauseOfDeath.InjuryLocation.state | Address.state | string | N | | 
 
 A	Certified date of death	CauseOfDeath..value 	Patient.disesasedDateTime.value	dateTime	N	 
 
