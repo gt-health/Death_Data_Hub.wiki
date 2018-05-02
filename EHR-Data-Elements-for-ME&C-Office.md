@@ -1,6 +1,6 @@
 Version 0.1
 
-The FHIR elements shown in the table below is what we believe that we can retrieve from current version of FHIR deployed at the EHR. As FHIR evolves, more data elements would be available for retrieval. 
+The FHIR elements shown in the table below is what we believe that we can retrieve from current version of FHIR deployed at the EHR (Argonaut compliant, DSTU2). As FHIR evolves, more data elements would be available for retrieval. 
 
 The most FHIR elements retrieval will be best-effort basis, meaning that even if some of data elements are missing, we will accept that and work with what we have received. Therefore, the data elements listed in the table should not be understood as required fields. It's always better to receive something than nothing. This is due to the fact that not every EHR can populate all the data elements. Our assumption is that EHR can provide the data elements based on the Argonaut constraints. 
 
