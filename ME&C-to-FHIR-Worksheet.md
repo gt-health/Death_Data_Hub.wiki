@@ -64,7 +64,7 @@ Red - Will not be provided through the EHR
 |   | A | Name of hospital where decedent was first taken | CauseOfDeath.CauseOfDeathCondition.context.location.name | Location.name | string | Y | | 
 |   | A | Date on which next of kin were notified of death | | | | | |
 |   | A | Time at which next of kin were notified of death | | | | | |
-|   | A | Specific Autopsy Findings - Autopsy Report | CauseOfDeath.AutopsyPerformed, CauseOfDeath.AutopsyResultsAvailable.text | Narrative | Y | When using the profile, text is a Narrative datatype, which contains an xhtml content which contains the human readable text within. |
+|   | A | Specific Autopsy Findings - Autopsy Report | CauseOfDeath.AutopsyPerformed, CauseOfDeath.AutopsyResultsAvailable.text | | Narrative | Y | When using the profile, text is a Narrative datatype, which contains an xhtml content which contains the human readable text within. |
 |   | A | What specific tox tests performed - requested and results | | | | | | 
 |   | A | First name of decedent | Decedent.Decedent.name | Patient.name.given | string | N | |
 |   | A | Middle name of decedent | Decedent.Decedent.name | Patient.name.last | string | N | Note: FHIR HumanNames don't track middle name by default |
@@ -118,94 +118,28 @@ Red - Will not be provided through the EHR
 |   | A | Case load per forensic pathologist | | | | | |
 |   | A | Workflow/turnaround times | | | | | |
 |   | A | Case number assigned to the death by medical examiner office | | | | | |
-
- 
-
-A	NAME annual report statistics (e.g., exhumations, procurements declined, cremation approvals, etc.)	 	 	
-
- 
-
-A	Social security number	 	 Patient.Identifier	Identifier	N	Only if Identifier matches SSN uri
-
-A	Usual occupation of decedent	Decedent.Decendent.sdr-decedent-occupation-extension.sdr-decednet-Job-extension,  Decedent.Decendent.sdr-decedent-occupation-extension.sdr-decednet-Industry-extension	
-string	N	 
-
-B	Social history, including IV drug use, prison record	 	
-
-
- 
-
-B	Informants/Witnesses	 	 	
-
- 
-
-B	Person's name who pronounced death	 DeathRecord.Certifier.name.text	 Practitioner.name.text	string	N	 
-
-B	Was surgery performed?	 	CarePlan.code, Procedure.code	boolean	Y	 
-
-B	Date of surgery, if performed	 	CarePlan.code, Procedure.code,Procedure.performedDateTime	dateTime	N	 
-
-B	Safety Issues/ Mechanisms Identified at Scene	 	 	
-
- 
-
-B	Family Medical History	 	RelatedPerson, Patient, Condition.code	CodeableConcept	Y	 
-
-B	Information source for medical history	 	 	
-
- 
-
-B	Status of medication history investigation (INVENTORY, PDMP, ETC)	 	 	
-
- 
-
-B	Property - brought in, released, chain of custody	 	 	
-
- 
-
-B	RISK FACTORS FOR INDIVIDUAL CAUSES  (SEATBELT, HELMET, CO-SLEEPING, ETC.)	 	 	
-
- 
-Supporting Resource	B	Duration of condition on top line of cause of death	
-CauseOfDeath.CauseOfDeathCondition.onset,
-CauseOfDeath.CauseOfDeathCondition.abatement,
- Condition.onset,
- Condition.abatement
-Period	N	 
-Supporting Resource	B	Duration of condition on second line of cause of death	
-CauseOfDeath.ContributedToDeathCondition.onset,
-CauseOfDeath.ContributedToDeathCondition.abatement
- Condition.onset,
- Condition.abatement
-Period	N	 
-Supporting Resource	B	Duration of condition on third line of cause of death	
-CauseOfDeath.ContributedToDeathCondition.onset,
-CauseOfDeath.ContributedToDeathCondition.abatement
- Condition.onset,
- Condition.abatement
-Period	N	 
-Supporting Resource	B	Duration of condition on fourth line of cause of death	
-CauseOfDeath.ContributedToDeathCondition.onset,
-CauseOfDeath.ContributedToDeathCondition.abatement
- Condition.onset,
- Condition.abatement
-Period	N	 
-
-B	Organ Weights	 	 	
-
- 
-
-B	Type of residence (e.g., halfway house, homeless, nursing homes, etc.)	
-
-
-
-
-
-B	Response times	 	 	
-
- 
-
-B	Type of person pronouncing death (Police, EMS, etc.)	 	 	
+|   | A | NAME annual report statistics (e.g., exhumations, procurements declined, cremation approvals, etc.) | | | | | |
+|   | A | Social security number | | Patient.Identifier | Identifier | N | Only if Identifier matches SSN uri | 
+|   | A | Usual occupation of decedent | Decedent.Decendent.sdr-decedent-occupation-extension.sdr-decednet-Job-extension,  Decedent.Decendent.sdr-decedent-occupation-extension.sdr-decednet-Industry-extension | | string | N | |
+|   | B | Social history, including IV drug use, prison record | | | | | |
+|   | B | Informants/Witnesses | | | | | |
+|   | B | Person's name who pronounced death | DeathRecord.Certifier.name.text | Practitioner.name.text | string | N | |
+|   | B | Was surgery performed? | | CarePlan.code, Procedure.code | boolean | Y | |
+|   | B | Date of surgery, if performed | | CarePlan.code, Procedure.code,Procedure.performedDateTime | dateTime | N | |
+|   | B | Safety Issues/ Mechanisms Identified at Scene | | | | | |
+|   | B | Family Medical History | | RelatedPerson, Patient, Condition.code | CodeableConcept | Y | |
+|   | B | Information source for medical history | | | | | |
+|   | B | Status of medication history investigation (INVENTORY, PDMP, ETC) | | | | | |
+|   | B | Property - brought in, released, chain of custody | | | | | |
+|   | B | RISK FACTORS FOR INDIVIDUAL CAUSES  (SEATBELT, HELMET, CO-SLEEPING, ETC.) | | | | | |
+| Supporting Resource | B | Duration of condition on top line of cause of death	 | CauseOfDeath.CauseOfDeathCondition.onset, CauseOfDeath.CauseOfDeathCondition.abatement, |  Condition.onset, Condition.abatement | Period | N | |
+| Supporting Resource | B | Duration of condition on second line of cause of death | CauseOfDeath.ContributedToDeathCondition.onset, CauseOfDeath.ContributedToDeathCondition.abatement |  Condition.onset, Condition.abatement | Period | N | |
+| Supporting Resource | B | Duration of condition on third line of cause of death | CauseOfDeath.ContributedToDeathCondition.onset, CauseOfDeath.ContributedToDeathCondition.abatement |  Condition.onset, Condition.abatement | Period | N | |
+| Supporting Resource | B | Duration of condition on fourth line of cause of death | CauseOfDeath.ContributedToDeathCondition.onset, CauseOfDeath.ContributedToDeathCondition.abatement |  Condition.onset, Condition.abatement | Period | N | |
+|   | B | Organ Weights | | | | | |
+|   | B | Type of residence (e.g., halfway house, homeless, nursing homes, etc.) | | | | | |
+|   | B | Response times | | | | | |
+|   | B | Type of person pronouncing death (Police, EMS, etc.) | | | | | |
 
  
 
