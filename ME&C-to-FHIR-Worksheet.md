@@ -1,10 +1,5 @@
 This document builds on the STU3 reference document of FHIR (https://www.hl7.org/fhir/) as well as the nightingale Standard Death Reporting Profile
 
-**Color Designation**
-Green - Can 100 percent be found in an Electronic Health Record through FHIR
-Yellow - May be provided in the future either through the SDR or other means
-Red - Will not be provided through the EHR
-
 | Viewable | Priority | ME/C Data Field | Standard Death Record Profile | FHIR Resource | FHIR DataType | Derived /Non-Direct | Notes |
 | -------- | -------- | --------------- | ----------------------------- | ------------- | ------------- | ------------------------ | ----- |
 | Y | A | Residence of decedent, state | Decedent.Residency.state | Patient.Address, Address | string | N | 
