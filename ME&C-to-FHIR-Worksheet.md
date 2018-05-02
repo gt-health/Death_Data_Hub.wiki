@@ -46,38 +46,17 @@ Red - Will not be provided through the EHR
 |   | A | Time death reported to the medical examiner | | Patient.disesasedDateTime.value | dateTime | N | | 
 |   | A | Date of injury/onset of events leading to death (if not found) | CauseOfDeath.DetailsOfInjury.effective | | dateTime | N | |	 
 |   | A | Time of injury/onset of natural events leading to death | CauseOfDeath.CauseOfDeathCondition.onset | Condition.onset | dateTime,Period | N | |
-
-A	Address of injury or onset of natural fatal events	CauseOfDeath.InjuryLocation, CauseOfDeath.CauseOfDeathCondition.context.location	 Encounter.location	Address	Y	 CauseOfDeathCondition.context must be of resource type "Encounter" and not "EpisodeOfCare"
-
-A	Address where death was pronounced (street name and number)	 DeathRecord.Certifier.address.line	 Practitioner.address.line	string	N	 
-
-A	City where death was pronounced	 DeathRecord.Certifier.address.city 	 Practitioner.address.city	string	N	 
-
-A	Date of examination or case review	
- 	
-
-NOTE: Depends of where the examination is the autopsy, or the death record certification process
-
-A	Ancillary procedures by medical examiner	 	 	
-
- 
-
-A	Other significant conditions	 	Condition.code	CodeableConcept	Y	 
-Supporting Resource	A	Certified time of injury	 CauseOfDeath.DetailsOfInjury.effective	Observation.effectivedateTime	dateTime	N	 
-Supporting
-Resource
-A	Certified county of injury	 CauseOfDeath.InjuryLocation.country	Address.country 	string	N	 
-Supporting
-Resource
-A	Certified zip code where injury occurred	 CauseOfDeath.InjuryLocation.postalCode 	Address.postalCode	string	N	 
-
-A	Date of certification or case closure	 	 	
-
- 
-
-A	Toxicology results	 	 	
-
- 
+|   | A | Address of injury or onset of natural fatal events | CauseOfDeath.InjuryLocation, CauseOfDeath.CauseOfDeathCondition.context.location | Encounter.location | Address | Y | CauseOfDeathCondition.context must be of resource type "Encounter" and not "EpisodeOfCare" |
+|   | A | Address where death was pronounced (street name and number) | DeathRecord.Certifier.address.line | Practitioner.address.line | string | N | |
+|   | A | City where death was pronounced | DeathRecord.Certifier.address.city | Practitioner.address.city | string | N | |
+|   | A | Date of examination or case review | | | | | NOTE: Depends of where the examination is the autopsy, or the death record certification process. |
+|   | A | Ancillary procedures by medical examiner. | | | | | |
+|   | A | Other significant conditions | | Condition.code | CodeableConcept | Y	| |
+| Supporting Resource | A | Certified time of injury | CauseOfDeath.DetailsOfInjury.effective | Observation.effectivedateTime | dateTime | N | |	 
+| Supporting Resource | A | Certified county of injury | CauseOfDeath.InjuryLocation.country | Address.country | string | N | |	 
+| Supporting Resource | A | Certified zip code where injury occurred | CauseOfDeath.InjuryLocation.postalCode | Address.postalCode | string | N	| | 
+|   | A | Date of certification or case closure. | | | | | |
+|   | A | Toxicology results. | | | | | | 
 
 A	Ethnicity of decedent	  Decedent.Decedent.us-core-ethnicity	 Unavailable	CodeableConcept	N	 Refer to http://hl7.org/fhir/us/core/1.0.1//StructureDefinition-us-core-ethnicity.html for the accepted concept codes for this element
 
