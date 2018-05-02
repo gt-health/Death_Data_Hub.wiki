@@ -57,233 +57,72 @@ Red - Will not be provided through the EHR
 | Supporting Resource | A | Certified zip code where injury occurred | CauseOfDeath.InjuryLocation.postalCode | Address.postalCode | string | N	| | 
 |   | A | Date of certification or case closure. | | | | | |
 |   | A | Toxicology results. | | | | | | 
-
-A	Ethnicity of decedent	  Decedent.Decedent.us-core-ethnicity	 Unavailable	CodeableConcept	N	 Refer to http://hl7.org/fhir/us/core/1.0.1//StructureDefinition-us-core-ethnicity.html for the accepted concept codes for this element
-
-A	Birth date of decedent	Deecedent.Decedent.birthDate	Patient.dateOfBirth	dateTime	N	 
-
-A	Date on which decedent arrived at hospital	
+|   | A | Ethnicity of decedent | Decedent.Decedent.us-core-ethnicity | Unavailable | CodeableConcept | N | Refer to http://hl7.org/fhir/us/core/1.0.1//StructureDefinition-us-core-ethnicity.html for the accepted concept codes for this element |
+|   | A | Birth date of decedent | Deecedent.Decedent.birthDate | Patient.dateOfBirth | dateTime | N | | 
+|   | A | Date on which decedent arrived at hospital | 
 CauseOfDeath.CauseOfDeathCondition.context.period.startTime,
-CauseOfDeath.CauseOfDeathCondition.context.episodeOfCare.period.startTime
-Encounter.period.startTime
-EpisodeOfCare.period.startTime
-dateTime	Y	Note: If encounter is not of class == 'inpatient', then refer to the EpisodeOfCare link if available
-
-A	Time at which decedent arrived at hospital	
+CauseOfDeath.CauseOfDeathCondition.context.episodeOfCare.period.startTime | Encounter.period.startTime EpisodeOfCare.period.startTime | dateTime | Y | Note: If encounter is not of class == 'inpatient', then refer to the EpisodeOfCare link if available |
+|   | A | Time at which decedent arrived at hospital | 
 CauseOfDeath.CauseOfDeathCondition.context.period.startTime,
-CauseOfDeath.CauseOfDeathCondition.context.episodeOfCare.period.startTime
-Encounter.period.startTime
-EpisodeOfCare.period.startTime
-dateTime	Y	Note: If encounter is not of class == 'inpatient', then refer to the EpisodeOfCare link if available
-
-A	Name of hospital where decedent was first taken	 CauseOfDeath.CauseOfDeathCondition.context.location.name	Location.name	string	Y	 
-
-A	Date on which next of kin were notified of death	 	 	
-
- 
-
-A	Time at which next of kin were notified of death	 	 	
-
- 
-
-A	Specific Autopsy Findings - Autopsy Report 	CauseOfDeath.AutopsyPerformed, CauseOfDeath.AutopsyResultsAvailable.text	 	Narrative	Y	When using the profile, text is a Narrative datatype, which contains an xhtml content which contains the human readable text within.
-
-A	What specific tox tests performed - requested and results	 	 	
-
- 
-
-A	First name of decedent	Decedent.Decedent.name	Patient.name.given	string	N	 
-
-A	Middle name of decedent	Decedent.Decedent.name 	Patient.name.last	string	N	 Note: FHIR HumanNames don't track middle name by default
-Supporting
-Resource
-A	County where death was pronounced	 DeathRecord.Certifier.address.country	Practitioner.address.country	string	N	
-Supporting
-Resource
-
-Zip code where death was pronounced	 DeathRecord.Certifier.address.city	Practitioner.address.city 	string	N	 
-
-A	Who will sign the death certificate	 DeathRecord.Certifier.name	 Practitioner.name	string	
- 
-
-A	Disposition of the body (burial or cremation)	 	 	
-
- 
-
-A	Investigator conducting investigation	 	 	
-
- 
-
-A	Certified date of injury	  CauseOfDeath.DetailsOfInjury.effective	Observation.effectivedateTime	dateTime	N	Injury being a previously tracked injury, and not one associated with the death
-
-A	Qualification/clarification of injury date (IS IT KNOWN? UNKNOWN?)	 	
-
-
- 
-
-A	Did the events leading to death occur while working?	 	 	
-
- 
-
-A	Will death certificate indicate an autopsy was performed?	 CaseOfDeath.AutopsyPerformed.value	 	boolean	N	
-
-A	Will certificate indicate that autopsy findings were used? - DEFINE AUTOPSY	DeathRecord.DeathRecord, CaseOfDeath.AutopsyResultsAvailable 	 	boolean	Y	 If any AutopseResultsAvailable are within the DeathRecord, then true. ow false
-
-A	Decedent's marital status at time of death	 Decedent.Decedent.sdr-deceder-MaritalStatusAtDeath-extension	Patient.MartialStatus	CodeableConcept	
- 
-
-A	Date last known alive or alert	 	
-
-
- 
-
-A	Time last known alive or alert	 	
-
-
- 
-
-A	How decedent was last known to be alive or okay	 	 	
-
- 
-
-A	Number of other persons known to be dead from same incident	 	 	
-
- 
-Supporting Resources	A	Details of medical history	 	Condition,Encounter,Medication, MedicationRequest, MedicationStatement, Observation	List[CodeableConcept]	Y	 
-
-A	Person or agency who transported decedent to hospital	  CauseOfDeath.CauseOfDeathCondition.context.participant.individual.name	Encounter.participant.individual.name	string	Y	Check for participant-type of "emergency" or "ADM" for admittance
-
-A	Date scene investigation was conducted by investigator (if done)	 	 	
-
- 
-
-A	Name of person who conducted scene visit or scene investigation	 	 	
-
- 
-
-A	Type of agonal treatment or therapy	 	 	
-
- 
-
-A	Time of examination or case review	 	 	
-
- 
-
-A	Death scene investigation findings	 	 	
-
- 
-
-A	Suspected Child Abuse	 	Condition.code, Procedure.code, Observation.code	
-
-Possible conceptset related to child abuse?
-
-A	Method of identification	 	 	
-
- 
-
-A	Recent falls or hip fracture	 	Encounter.code, Condition.code, Observation.code	
-
-Possible conceptset related to hip fracture? 
-
-A	Deaths in Custody	 	
-
-
-
-
-A	Time of scene visit by investigator [ARRIVAL TIME]	 	 	
-
- 
-
-A	Where decedent was last known to be alive or okay	 	 	
-
- 
-
-A	Who last knew decedent to be alive or okay	 	 	
-
- 
-
-A	Year by which case is categorized	 CauseOfDeath.MannerOfDeath.effective	Observation.effectivedateTime	dateTime	Y	 
-
-A	If decedent was found dead or unconscious, who found decedent	  CauseOfDeath.CauseOfDeathCondition.context.participant.individual.name	
-
-
-
-
-A	Address at which scene investigation was conducted	 	
-
-
-
-
-A	Name of next of kin who was contacted about the death	 	 	
-
- 
-
-A	Name of decedent's personal physician or health provider	 	Provider	
-
- Possibly multiple physicians
-
-A	Suspected Domestic Violence (FOR REPORTS, PROCEDURES & REFERRAL)	 	
-
-
- 
-
-A	Suspected Elder Abuse (FOR REPORTS, PROCEDURES & REFERRAL)	 	
-
-
- 
-
-A	Religious Objections	 	 	
-
- 
-
-A	Person conducting examination or case review	 CauseOfDeath.AutopsyPerformed.performer.name.text	 Practitioner.name.text	string	N	
-
-A	Case number assigned to examination or review	 	 	
-
- 
-
-A	Qualification of certified date of death	 	 	
-
- 
-
-A	Title of certifier	 	 	
-
- 
-
-A	Specimen for which result is reported in ETOH [ALL DRUGS NOT JUST ETOH]	 	
-
-
- 
-
-A	Companion case numbers	 	 	
-
- 
-
-A	Name of or type of decedent residence	 	Patient, Address.name	
-
- Clarification about what the "type" of residence would be
-
-A	If unidentified, putative name if available	 	 	
-
- 
-
-A	Number assigned to police report by police department	 	 	
-
- 
-
-A	What samples are available	 	Observation, Specimen	
-
- 
-
-A	Case load per forensic pathologist	 	 	
-
- 
-
-A	Workflow/turnaround times	 	 	
-
- 
-
-A	Case number assigned to the death by medical examiner office	 	 	
+CauseOfDeath.CauseOfDeathCondition.context.episodeOfCare.period.startTime | Encounter.period.startTime
+EpisodeOfCare.period.startTime | dateTime | Y | Note: If encounter is not of class == 'inpatient', then refer to the EpisodeOfCare link if available |
+|   | A | Name of hospital where decedent was first taken | CauseOfDeath.CauseOfDeathCondition.context.location.name | Location.name | string | Y | | 
+|   | A | Date on which next of kin were notified of death | | | | | |
+|   | A | Time at which next of kin were notified of death | | | | | |
+|   | A | Specific Autopsy Findings - Autopsy Report | CauseOfDeath.AutopsyPerformed, CauseOfDeath.AutopsyResultsAvailable.text | Narrative | Y | When using the profile, text is a Narrative datatype, which contains an xhtml content which contains the human readable text within. |
+|   | A | What specific tox tests performed - requested and results | | | | | | 
+|   | A | First name of decedent | Decedent.Decedent.name | Patient.name.given | string | N | |
+|   | A | Middle name of decedent | Decedent.Decedent.name | Patient.name.last | string | N | Note: FHIR HumanNames don't track middle name by default |
+| Supporting Resource | A | County where death was pronounced | DeathRecord.Certifier.address.country | Practitioner.address.country | string | N | |
+| Supporting Resource | | Zip code where death was pronounced | DeathRecord.Certifier.address.city | Practitioner.address.city | string | N | | 
+|   | A | Who will sign the death certificate | DeathRecord.Certifier.name | Practitioner.name | string | | | 
+|   | A | Disposition of the body (burial or cremation)	| | | | | |
+|   | A | Investigator conducting investigation	| | | | | |
+|   | A | Certified date of injury | CauseOfDeath.DetailsOfInjury.effective | Observation.effectivedateTime | dateTime | N | Injury being a previously tracked injury, and not one associated with the death |
+|   | A | Qualification/clarification of injury date (IS IT KNOWN? UNKNOWN?) | | | | | | 	
+|   | A | Did the events leading to death occur while working? | | | | | |
+|   | A | Will death certificate indicate an autopsy was performed? | CaseOfDeath.AutopsyPerformed.value | | boolean | N | |
+|   | A | Will certificate indicate that autopsy findings were used? - DEFINE AUTOPSY | DeathRecord.DeathRecord, CaseOfDeath.AutopsyResultsAvailable | | boolean | Y | If any AutopseResultsAvailable are within the DeathRecord, then true. ow false |
+|   | A | Decedent's marital status at time of death | Decedent.Decedent.sdr-deceder-MaritalStatusAtDeath-extension | Patient.MartialStatus | CodeableConcept | | | 
+|   | A | Date last known alive or alert | | | | | |
+|   | A | Time last known alive or alert | | | | | | 
+|   | A | How decedent was last known to be alive or okay | | | | | |
+|   | A | Number of other persons known to be dead from same incident | | | | | | 
+| Supporting Resources | A | Details of medical history |  | Condition,Encounter,Medication, MedicationRequest, MedicationStatement, Observation | List[CodeableConcept] | Y | |
+|   | A | Person or agency who transported decedent to hospital | CauseOfDeath.CauseOfDeathCondition.context.participant.individual.name | Encounter.participant.individual.name | string | Y | Check for participant-type of "emergency" or "ADM" for admittance |
+|   | A | Date scene investigation was conducted by investigator (if done) | | | | | |
+|   | A | Name of person who conducted scene visit or scene investigation | | | | | |
+|   | A | Type of agonal treatment or therapy | | | | | |
+|   | A | Time of examination or case review | | | | | |
+|   | A | Death scene investigation findings | | | | | |
+|   | A | Suspected Child Abuse |  | Condition.code, Procedure.code, Observation.code | | | Possible conceptset related to child abuse? |
+|   | A | Method of identification | | | | | |
+|   | A | Recent falls or hip fracture | | Encounter.code, Condition.code, Observation.code | | | Possible conceptset related to hip fracture? |
+|   | A | Deaths in Custody | | | | | |
+|   | A | Time of scene visit by investigator [ARRIVAL TIME] | | | | | |
+|   | A | Where decedent was last known to be alive or okay | | | | | |
+|   | A | Who last knew decedent to be alive or okay | | | | | | 
+|   | A | Year by which case is categorized | CauseOfDeath.MannerOfDeath.effective | Observation.effectivedateTime | dateTime | Y | |
+|   | A | If decedent was found dead or unconscious, who found decedent | CauseOfDeath.CauseOfDeathCondition.context.participant.individual.name  | | | | | 
+|   | A | Address at which scene investigation was conducted | | | | | |
+|   | A | Name of next of kin who was contacted about the death | | | | | |
+|   | A | Name of decedent's personal physician or health provider | | Provider	| | | Possibly multiple physicians |
+|   | A | Suspected Domestic Violence (FOR REPORTS, PROCEDURES & REFERRAL) | | | | | |
+|   | A | Suspected Elder Abuse (FOR REPORTS, PROCEDURES & REFERRAL) | | | | | |
+|   | A | Religious Objections | | | | | |
+|   | A | Person conducting examination or case review | CauseOfDeath.AutopsyPerformed.performer.name.text | Practitioner.name.text | string | N | |
+|   | A | Case number assigned to examination or review | | | | | |
+|   | A | Qualification of certified date of death | | | | | |
+|   | A | Title of certifier | | | | | |
+|   | A | Specimen for which result is reported in ETOH [ALL DRUGS NOT JUST ETOH] | | | | | |
+|   | A | Companion case numbers | | | | | |
+|   | A | Name of or type of decedent residence | | Patient, Address.name | | | Clarification about what the "type" of residence would be |
+|   | A | If unidentified, putative name if available | | | | | |
+|   | A | Number assigned to police report by police department | | | | | |
+|   | A | What samples are available | | Observation, Specimen	| | | |
+|   | A | Case load per forensic pathologist | | | | | |
+|   | A | Workflow/turnaround times | | | | | |
+|   | A | Case number assigned to the death by medical examiner office | | | | | |
 
  
 
