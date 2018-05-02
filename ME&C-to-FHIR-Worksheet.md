@@ -140,168 +140,45 @@ Red - Will not be provided through the EHR
 |   | B | Type of residence (e.g., halfway house, homeless, nursing homes, etc.) | | | | | |
 |   | B | Response times | | | | | |
 |   | B | Type of person pronouncing death (Police, EMS, etc.) | | | | | |
-
- 
-
-B	Key words or phrases about the circumstances of the death	 	 	
-
- 
-
-C	Condition when found (dead, unconscious, or in distress)	 	 	
-
- 
-
-C	Status of ethanol testing and result	 	
-
-
- 
-
-C	Status of drug testing and qualitative results	 	 	
-
- 
-
-C	Number of other persons injured in this incident but not killed	 	 	
-
- 
-
-C	Procedures that result in case being held as pending	 	 	
-
- 
-
-C	Inherited diseases/genetics/other family members at risk	 	
-
-
- 
-
-C	Industry or trade of decedent's occupation	Decedent.Decendent.sdr-decedent-occupation-extension.sdr-decednet-Industry-extension	
-string	N	 
-
-C	Reasons for surgery, if performed	 	Procedure.reasonCode	CodeableConcept	N	 Refer to https://www.hl7.org/fhir/valueset-procedure-reason.html for valueset
-
-C	Name of person or agency who transported body from death site	 	 	
-
- 
-
-C	Indication of whether physical evidence was submitted for analysis	 	 	
-
- 
-
-C	Categorization code for onset of fatal events	 	 	
-
- 
-
-C	Does an injury constitute NIOSH injury at work?	 	 	
-
- 
-
-C	Are toxicology results representative of time of fatal incident?	 	 	
-
- 
-
-C	Status of medical history investigation	 	
-
-
- 
-
-C	Status of referral of case to other agencies	 	 	
-
- 
-
-C	Time of refrigeration	 	 	
-
- 
-
-C	Who gave consent for donation/are there any restrictions	 	 	
-
- 
-
-C	Will donation be pre or post autopsy	 	 	
-
- 
-
-C	Person who reported death to the medical examiner	 	 	
-
- 
-
-C	Employment status of decedent	Decedent.Decendent.sdr-decedent-occupation-extension.sdr-decednet-Job-extension,  Decedent.Decendent.sdr-decedent-occupation-extension.sdr-decednet-Industry-extension	
-string	N	 Note; if not included, assume "Unemployed" for default
-
-C	Was decedent unidentified at time of death report?	 	 	
-
- 
-
-C	Name of person or agency who notified next of kin	 	 	
-
- 
-
-C	Date on which investigator's report was first filed	 	 	
-
- 
-
-C	Duration at Scene	 	 	
-
- 
-
-C	Budget (TOX, # HOURS, ETC. NEEDED TO FORMULATE BUDGET)	 	 	
-
- 
-
-C	Ambient Temp at Scene	 	 	
-
- 
-
-C	Case Peer Reviewed?	 	 	
-
- 
-
-C	Key words or phrases to categorize decedent	 	 	
-
- 
-
-C	Name of person who first received the death report	 	 	
-
- 
-
-C	Key words or phrases about the place of fatal event	 	 	
-
- 
-
-D	Apparent actual date of death (if known) 	 CauseOfDeath.DatePronouncedDead.value	
-dateTime	N	 
-
-D	Apparent actual time of death 	 CauseOfDeath.DatePronouncedDead.value	
-dateTime	N	 
-
-D	Apparent address where death actually occurred	CauseOfDeath.InjuryLocation, CauseOfDeath.CauseOfDeathCondition.context.location	 Encounter.location	Address	Y	 CauseOfDeathCondition.context must be of resource type "Encounter" and not "EpisodeOfCare"
-
-D	Aggregate Statistics	 	 	
-
- 
-
-D	MDI process questions	 	 	
-
- 
-
-D	Date of additions/change to electronic case record	 	 	
-
- 
-
-D	Demographics of Jurisdiction	 	 	
-
- 
-
-D	Accreditation Status of Office	 	 	
-
- 
-
-D	Time of certification or finalization	 	 	
-
- 
-
-D	License number of person pronouncing death	 	 	
-
- 
-
-D	 	 	 	
-
- 
+|   | B | Key words or phrases about the circumstances of the death | | | | | |
+|   | C | Condition when found (dead, unconscious, or in distress) | | | | | |
+|   | C | Status of ethanol testing and result | | | | | |
+|   | C | Status of drug testing and qualitative results | | | | | |
+|   | C | Number of other persons injured in this incident but not killed | | | | | |
+|   | C | Procedures that result in case being held as pending | | | | | |
+|   | C | Inherited diseases/genetics/other family members at risk | | | | | |
+|   | C | Industry or trade of decedent's occupation | Decedent.Decendent.sdr-decedent-occupation-extension.sdr-decednet-Industry-extension | | | string | N | |
+|   | C | Reasons for surgery, if performed | | Procedure.reasonCode | CodeableConcept | N | Refer to https://www.hl7.org/fhir/valueset-procedure-reason.html for valueset |
+|   | C | Name of person or agency who transported body from death site | | | | | |
+|   | C | Indication of whether physical evidence was submitted for analysis | | | | | |
+|   | C | Categorization code for onset of fatal events | | | | | |
+|   | C | Does an injury constitute NIOSH injury at work? | | | | | |
+|   | C | Are toxicology results representative of time of fatal incident? | | | | | |
+|   | C | Status of medical history investigation. | | | | | |
+|   | C | Status of referral of case to other agencies. | | | | | |
+|   | C | Time of refrigeration | | | | | |
+|   | C | Who gave consent for donation/are there any restrictions | | | | | |
+|   | C | Will donation be pre or post autopsy | | | | | |
+|   | C | Person who reported death to the medical examiner | | | | | |
+|   | C | Employment status of decedent | Decedent.Decendent.sdr-decedent-occupation-extension.sdr-decednet-Job-extension, Decedent.Decendent.sdr-decedent-occupation-extension.sdr-decednet-Industry-extension | | string | N | Note; if not included, assume "Unemployed" for default |
+|   | C | Was decedent unidentified at time of death report? | | | | | |
+|   | C | Name of person or agency who notified next of kin | | | | | |
+|   | C | Date on which investigator's report was first filed | | | | | |
+|   | C | Duration at Scene | | | | | |
+|   | C | Budget (TOX, # HOURS, ETC. NEEDED TO FORMULATE BUDGET) | | | | | | 
+|   | C | Ambient Temp at Scene	 | | | | | |
+|   | C | Case Peer Reviewed? | | | | | |
+|   | C | Key words or phrases to categorize decedent | | | | | |
+|   | C | Name of person who first received the death report | | | | | |
+|   | C | Key words or phrases about the place of fatal event | | | | | |
+|   | D | Apparent actual date of death (if known) | CauseOfDeath.DatePronouncedDead.value | | dateTime | N | |	
+|   | D | Apparent actual time of death | CauseOfDeath.DatePronouncedDead.value	| | dateTime | N | |
+|   | D | Apparent address where death actually occurred | CauseOfDeath.InjuryLocation, CauseOfDeath.CauseOfDeathCondition.context.location | Encounter.location | Address | Y | CauseOfDeathCondition.context must be of resource type "Encounter" and not "EpisodeOfCare" |
+|   | D | Aggregate Statistics | | | | | |
+|   | D | MDI process questions | | | | | |
+|   | D | Date of additions/change to electronic case record | | | | | |
+|   | D | Demographics of Jurisdiction | | | | | |
+|   | D | Accreditation Status of Office  | | | | | |
+|   | D | Time of certification or finalization | | | | | |
+|   | D | License number of person pronouncing death | | | | | |
+|   | D |  | | | | | |
