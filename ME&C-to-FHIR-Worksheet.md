@@ -31,43 +31,21 @@ Red - Will not be provided through the EHR
 |   | A | Certified street address of injury | CauseOfDeath.InjuryLocation.line | Address.line | string | N | | 
 |   | A | Certified city of injury | CauseOfDeath.InjuryLocation.city | Address.city | string | N | |
 |   | A | Certified state of injury | CauseOfDeath.InjuryLocation.state | Address.state | string | N | | 
-
-A	Certified date of death	CauseOfDeath..value 	Patient.disesasedDateTime.value	dateTime	N	 
-
-A	Certified time of death	CauseOfDeath.ActualOrPresumedDateOfDeath.value	Patient.disesasedDateTime.value	dateTime	N	 
-
-A	Name of person certifying death or finalizing case	DeathRecord.Certifier.name 	Practictioner.name	Name	N	 
-
-A	Last name of decedent	Decedent.Decedent.name.text 	Patient.name	string	N	 Decedent profile only supports a text string field as a name, while the standard FHIR patient resource allows a HumanName datatype
-
-A	Race of decedent	 Decedent.Decedent.us-core-race	Unavailable	CodeableConcept	N	Refer to http://hl7.org/fhir/us/core/1.0.1//StructureDefinition-us-core-race.html for relevant codes 
-
-A	Residence of decedent (street number and name)	Decedent.Residency.line	Patient.Address.line	string	N	 
-
-A	Residence of decedent, county	Decedent.Residency.country	Patient.Address.country	string	N	 
-
-A	Residence of decedent, zip	Decedent.Residency.postalCode	Patient.Address.postalCode	string	N	 
-
-A	Police department name that has jurisdiction	 	 	
-
- 
-
-A	Narrative description of circumstances and follow up notes	 	 	
-
-Can possible reuse CaseOfDeath.MannerOfDeath here
-
-A	Categorization of place of death (e.g., dead on scene)	CauseOfDeath.InjuryLocation.use	Patient.Address.use	code	N	 home | work | temp | old
-
-A	Type of place where events leading to death occurred	 	 	
-
-Can be interpreted from the condition.context 
-
-A	Time death reported to the medical examiner	 	Patient.disesasedDateTime.value	dateTime	N	 
-
-A	Date of injury/onset of events leading to death (if not found)	 CauseOfDeath.DetailsOfInjury.effective	
-dateTime	N	 
-
-A	Time of injury/onset of natural events leading to death	 CauseOfDeath.CauseOfDeathCondition.onset	Condition.onset	dateTime,Period	N	 
+|   | A	| Certified date of death | CauseOfDeath..value | Patient.disesasedDateTime.value | dateTime | N | |
+|   | A | Certified time of death | CauseOfDeath.ActualOrPresumedDateOfDeath.value | Patient.disesasedDateTime.value | dateTime | N | |	 
+|   | A | Name of person certifying death or finalizing case | DeathRecord.Certifier.name | Practictioner.name | Name | N | |
+|   | A | Last name of decedent | Decedent.Decedent.name.text | Patient.name | string | N | Decedent profile only supports a text string field as a name, while the standard FHIR patient resource allows a HumanName datatype. |
+|   | A | Race of decedent | Decedent.Decedent.us-core-race | Unavailable | CodeableConcept | N | Refer to http://hl7.org/fhir/us/core/1.0.1//StructureDefinition-us-core-race.html for relevant codes. |
+|   | A | Residence of decedent (street number and name) | Decedent.Residency.line | Patient.Address.line | string | N | |
+|   | A | Residence of decedent, county | Decedent.Residency.country | Patient.Address.country | string | N | |	 
+|   | A | Residence of decedent, zip | Decedent.Residency.postalCode | Patient.Address.postalCode | string | N | |
+|   | A | Police department name that has jurisdiction | | | | | |
+|   | A | Narrative description of circumstances and follow up notes | | | | | Can possible reuse CaseOfDeath.MannerOfDeath here |
+|   | A | Categorization of place of death (e.g., dead on scene) | CauseOfDeath.InjuryLocation.use | Patient.Address.use | code | N | home \| work \| temp \| old |
+|   | A | Type of place where events leading to death occurred | | | | | Can be interpreted from the condition.context |
+|   | A | Time death reported to the medical examiner | | Patient.disesasedDateTime.value | dateTime | N | | 
+|   | A | Date of injury/onset of events leading to death (if not found) | CauseOfDeath.DetailsOfInjury.effective | | dateTime | N | |	 
+|   | A | Time of injury/onset of natural events leading to death | CauseOfDeath.CauseOfDeathCondition.onset | Condition.onset | dateTime,Period | N | |
 
 A	Address of injury or onset of natural fatal events	CauseOfDeath.InjuryLocation, CauseOfDeath.CauseOfDeathCondition.context.location	 Encounter.location	Address	Y	 CauseOfDeathCondition.context must be of resource type "Encounter" and not "EpisodeOfCare"
 
