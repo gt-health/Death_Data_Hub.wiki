@@ -59,11 +59,9 @@ Red - Will not be provided through the EHR
 |   | A | Toxicology results. | | | | | | 
 |   | A | Ethnicity of decedent | Decedent.Decedent.us-core-ethnicity | Unavailable | CodeableConcept | N | Refer to http://hl7.org/fhir/us/core/1.0.1//StructureDefinition-us-core-ethnicity.html for the accepted concept codes for this element |
 |   | A | Birth date of decedent | Deecedent.Decedent.birthDate | Patient.dateOfBirth | dateTime | N | | 
-|   | A | Date on which decedent arrived at hospital | 
-CauseOfDeath.CauseOfDeathCondition.context.period.startTime,
+|   | A | Date on which decedent arrived at hospital | CauseOfDeath.CauseOfDeathCondition.context.period.startTime,
 CauseOfDeath.CauseOfDeathCondition.context.episodeOfCare.period.startTime | Encounter.period.startTime EpisodeOfCare.period.startTime | dateTime | Y | Note: If encounter is not of class == 'inpatient', then refer to the EpisodeOfCare link if available |
-|   | A | Time at which decedent arrived at hospital | 
-CauseOfDeath.CauseOfDeathCondition.context.period.startTime,
+|   | A | Time at which decedent arrived at hospital | CauseOfDeath.CauseOfDeathCondition.context.period.startTime,
 CauseOfDeath.CauseOfDeathCondition.context.episodeOfCare.period.startTime | Encounter.period.startTime
 EpisodeOfCare.period.startTime | dateTime | Y | Note: If encounter is not of class == 'inpatient', then refer to the EpisodeOfCare link if available |
 |   | A | Name of hospital where decedent was first taken | CauseOfDeath.CauseOfDeathCondition.context.location.name | Location.name | string | Y | | 
