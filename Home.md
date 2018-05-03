@@ -1,3 +1,6 @@
+**Quick Resources**
+[CDRS FHIR Mapping tables](https://docs.google.com/spreadsheets/d/1ku9VnnK8EDuDVjP6UAMPYIA8KCRQO4OLKFTqDrK5Fyk/edit?usp=sharing)
+
 Death Data Hub is a API Gateway-like entity where data related to decedents can be routed to appropriate node(s). This wiki page(s) will describe the technical aspect of Death Data Hub project. 
 
 Please use the side bar to navigate between pages.
